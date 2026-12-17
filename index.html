@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محكّم الخطبة الإقناعية</title>
+<meta name="claude:search" content="أداة تحكيم لمسابقة الخطبة الإقناعية لطلاب الصف الثاني الإعدادي. يلصق المحكّم نص الخطبة فيُحسب عدد الكلمات والفقرات تلقائيًا، ثم يمنح درجات المعايير التسعة من 20 ويحصل على تقرير جاهز للنسخ. تشبه نموذج تقييم أو جدول درجات مدرسي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ea;--surface:#fffdf8;--ink:#143a36;--muted:#5b6f6b;--line:#d9d2bd;--teal:#0f4c47;--teal-ink:#fffdf8;--gold:#b8892b;--gold-soft:#f1e4bf;--ok:#1f7a4d;--warn:#a5601a;--bad:#a63a2b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2623;--surface:#143531;--ink:#efe9d6;--muted:#a3b8b3;--line:#2c524d;--teal:#d9b25a;--teal-ink:#0d2623;--gold:#d9b25a;--gold-soft:#3a3320;--ok:#6fd09b;--warn:#e3a85c;--bad:#ef8b7b}}
+:root[data-theme="dark"]{--bg:#0d2623;--surface:#143531;--ink:#efe9d6;--muted:#a3b8b3;--line:#2c524d;--teal:#d9b25a;--teal-ink:#0d2623;--gold:#d9b25a;--gold-soft:#3a3320;--ok:#6fd09b;--warn:#e3a85c;--bad:#ef8b7b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 "Noto Naskh Arabic",Tahoma,serif}
+h1,h2,h3,button,.num{font-family:"Reem Kufi","Noto Naskh Arabic",Tahoma,sans-serif}
+header{background:var(--teal);color:var(--teal-ink);padding:22px 20px}
+header h1{margin:0;font-size:26px;font-weight:700}
+header p{margin:2px 0 0;opacity:.85;font-size:15px}
+main{max-width:1080px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+h2{margin:0 0 10px;font-size:19px;font-weight:600}
+label{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical;line-height:1.9}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chip{flex:1 1 140px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.chip b{display:block;font-size:22px;font-family:"Reem Kufi",sans-serif;line-height:1.3}
+.chip small{color:var(--muted);font-size:13px}
+.ok b{color:var(--ok)}.warn b{color:var(--warn)}.bad b{color:var(--bad)}
+.crit{padding:12px 0;border-bottom:1px solid var(--line)}
+.crit:last-of-type{border-bottom:0}
+.crit-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.crit-h h3{margin:0;font-size:16px;font-weight:600}
+.crit-h span{color:var(--muted);font-size:14px}
+.hint{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.steps button{min-width:44px;height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-size:16px;cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.steps button:disabled{cursor:default}
+.total{position:sticky;top:0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.total .num{font-size:34px;font-weight:700}
+.total small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.rep{min-height:190px;font-size:15px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--teal);color:var(--teal-ink);padding:10px 18px;border-radius:8px;font-size:16px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#msg{color:var(--muted);font-size:14px;align-self:center}
+.wide{grid-column:1/-1}.hl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hl a,.hl button{font:600 15px "Reem Kufi",Tahoma,sans-serif;color:var(--teal-ink);background:transparent;border:1px solid var(--teal-ink);border-radius:8px;padding:6px 14px;cursor:pointer;text-decoration:none}.hl span{align-self:center;font-size:14px}.blk{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}.blk h3{margin:0 0 4px;font-size:17px}.blk p{margin:4px 0}.pre{white-space:pre-wrap}.err{border-inline-start:3px solid var(--gold);padding-inline-start:10px}input[type=file]{font:inherit;max-width:100%}
+@media print{header,.row,.steps button:not([aria-pressed=true]){display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>محكّم الخطبة الإقناعية</h1>
+<p>مدرسة محمد حسن الزيات للتعليم الأساسي – قسم اللغة العربية – الصف الثاني الإعدادي</p>
+<div class="hl"><a href="https://claude.ai/artifact/XpvBERC1ynDEXAV42zRfgP" target="_blank" rel="noopener">صفحة الطالب</a><button type="button" id="cl">نسخ رابط الطلاب</button><span id="clm" role="status"></span></div>
+</header>
+<main>
+<section aria-labelledby="t1">
+<h2 id="t1">نص الخطبة</h2>
+<label for="name">اسم الطالب</label>
+<input type="text" id="name" autocomplete="off">
+<label for="title">عنوان الخطبة</label>
+<input type="text" id="title" autocomplete="off">
+<label for="text">الصق الخطبة هنا</label>
+<textarea id="text" placeholder="اكتب الخطبة أو الصقها، وسيُحسب عدد الكلمات والفقرات تلقائيًا."></textarea>
+<div class="checks" aria-live="polite">
+<div class="chip" id="cw"><b>0</b><small>كلمة (المطلوب 130–170)</small></div>
+<div class="chip" id="cp"><b>0</b><small>فقرة (للعلم فقط)</small></div>
+</div>
+</section>
+<section aria-labelledby="t2">
+<div class="total"><div><small>المجموع</small><span class="num" id="sum">0</span><span class="num"> / 20</span></div><div id="band" style="text-align:left;font-weight:600"></div></div>
+<h2 id="t2">جدول الدرجات</h2>
+<div id="rubric"></div>
+<h2 style="margin-top:16px">التقرير</h2>
+<textarea class="rep" id="rep" readonly></textarea>
+<div class="row">
+<button class="btn" id="copy">نسخ التقرير</button>
+<button class="btn alt" id="reset">بدء تقييم جديد</button>
+<span id="msg" role="status"></span>
+</div>
+</section>
+<section class="wide" aria-labelledby="t3">
+<h2 id="t3">التقييم الذكي والتحليل</h2>
+<p class="hint">ألصق نص الخطبة في المربع الأول، وأرفق صورة الورقة المكتوبة بخط اليد لمقارنتها بالنص وتقدير عدد كلماتها.</p>
+<label for="img">صورة الورقة بخط اليد (اختياري)</label>
+<input type="file" id="img" accept="image/*">
+<div class="row"><button class="btn" id="ai">قيّم بالذكاء الاصطناعي</button><span id="aimsg" role="status"></span></div>
+<label for="paste">أو الصق هنا كود التقييم الذي أعطاك إياه Claude في المحادثة</label>
+<textarea id="paste" dir="ltr" style="min-height:90px"></textarea>
+<div class="row"><button class="btn alt" id="apply">عرض النتيجة من الكود</button></div>
+<div id="out"></div>
+</section>
+</main>
+<script>
+(function(){
+var C=[
+{n:"العنوان",m:1,h:"جاذبيته، وتحديده، وارتباطه بالموضوع"},
+{n:"المقدمة",m:2,h:"جذب انتباه الجمهور، والتمهيد للموضوع، وتحديد القضية"},
+{n:"الأفكار",m:3,h:"وضوحها وتنوعها وقوتها، وخدمتها للهدف الإقناعي"},
+{n:"الأدلة والبراهين",m:4,h:"صحتها وقوتها وارتباطها بالأفكار، لا مجرد وجود اقتباس أو شاهد"},
+{n:"أساليب الإقناع",m:2,h:"تنوعها وفاعليتها وحسن توظيفها دون تكلف أو حشو"},
+{n:"الخاتمة",m:2,h:"تلخيص الفكرة، ودعوة إلى عمل محدد، وعبارة مؤثرة"},
+{n:"الترابط والتنظيم",m:2,h:"التسلسل المنطقي، وحسن الانتقال، وتجنب التكرار والتناقض"},
+{n:"سلامة اللغة ودقة التعبير",m:3,h:"النحو والإملاء، ودقة المفردات، وعلامات الترقيم"},
+{n:"الالتزام بعدد الكلمات",m:1,h:"يُحتسب تلقائيًا: 130–170 كاملة، 120–129 أو 171–190 نصف درجة، غير ذلك صفر",auto:true}
+];
+var S=C.map(function(){return null}),$=function(i){return document.getElementById(i)};
+var box=$("rubric");
+C.forEach(function(c,i){
+var d=document.createElement("div");d.className="crit";
+d.innerHTML='<div class="crit-h"><h3>'+c.n+'</h3><span>من '+c.m+'</span></div><p class="hint">'+c.h+'</p><div class="steps" role="group" aria-label="درجة '+c.n+'"></div>';
+var st=d.querySelector(".steps");
+var vs=c.auto?[0,0.5,1]:null;for(var k=0;k<(vs?vs.length:c.m+1);k++){(function(v){var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed","false");b.dataset.v=v;
+if(c.auto)b.disabled=true;
+b.onclick=function(){S[i]=v;draw()};st.appendChild(b)})(vs?vs[k]:k)}
+box.appendChild(d);
+});
+function wc(t){return (t.match(/[\u0600-\u06FFA-Za-z0-9]+/g)||[]).length}
+function pc(t){return t.split(/\n+/).filter(function(x){return x.trim().length>0}).length}
+function setChip(id,n,state){var e=$(id);e.className="chip "+state;e.querySelector("b").textContent=n}
+function band(x){return x>=18?"ممتاز":x>=15?"جيد جدًا":x>=12?"جيد":x>=9?"مقبول":"يحتاج إلى تحسين"}
+function draw(){
+var t=$("text").value,w=wc(t),p=pc(t);
+setChip("cw",w,w>=130&&w<=170?"ok":w===0?"":((w>=120&&w<=190)?"warn":"bad"));
+setChip("cp",p,"");
+S[8]=t.trim()?(w>=130&&w<=170?1:((w>=120&&w<=129)||(w>=171&&w<=190)?0.5:0)):null;
+var steps=box.querySelectorAll(".steps");
+C.forEach(function(c,i){steps[i].querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",S[i]!==null&&+b.dataset.v===S[i]?"true":"false")})});
+var sum=S.reduce(function(a,b){return a+(b||0)},0);
+$("sum").textContent=sum;$("band").textContent=S.some(function(x){return x!==null})?band(sum):"";
+var L=[],name=$("name").value.trim(),ti=$("title").value.trim();
+L.push("تقرير تحكيم – مسابقة الخطبة الإقناعية");
+if(name)L.push("الطالب: "+name);
+if(ti)L.push("العنوان: "+ti);
+L.push("عدد الكلمات: "+w);
+L.push("");
+C.forEach(function(c,i){L.push(c.n+": "+(S[i]===null?"—":S[i])+" / "+c.m)});
+L.push("");L.push("المجموع: "+sum+" / 20 ("+band(sum)+")");
+var strong=[],weak=[];
+C.forEach(function(c,i){if(S[i]===null)return;if(S[i]===c.m)strong.push(c.n);else if(S[i]<=c.m*0.6)weak.push(c.n)});
+if(strong.length)L.push("نقاط القوة: "+strong.join("، "));
+if(weak.length)L.push("يحتاج إلى تحسين: "+weak.join("، "));
+
+if(w&&w<130)L.push("ملاحظة: الخطبة أقصر من الحد الأدنى بـ "+(130-w)+" كلمة.");
+if(w>170)L.push("ملاحظة: الخطبة تزيد على الحد الأعلى بـ "+(w-170)+" كلمة.");
+$("rep").value=L.concat(XT||[]).join("\n");
+}
+["text","name","title"].forEach(function(i){$(i).addEventListener("input",draw)});
+$("copy").onclick=function(){
+var r=$("rep");r.select();
+var ok=false;
+try{if(navigator.clipboard){navigator.clipboard.writeText(r.value);ok=true}}catch(e){}
+try{if(!ok)ok=document.execCommand("copy")}catch(e){}
+$("msg").textContent=ok?"تم النسخ":"حدّد النص وانسخه يدويًا";
+setTimeout(function(){$("msg").textContent=""},2500);
+};
+var armed=false;
+$("reset").onclick=function(){
+var b=$("reset");
+if(!armed){armed=true;b.textContent="اضغط مرة أخرى للتأكيد";setTimeout(function(){armed=false;b.textContent="بدء تقييم جديد"},3000);return}
+armed=false;b.textContent="بدء تقييم جديد";
+["text","name","title"].forEach(function(i){$(i).value=""});
+S=C.map(function(){return null});draw();
+};
+var XT=[];
+var PROMPT='أنت محكّم في مسابقة الخطبة الإقناعية لطلاب الصف الثاني الإعدادي في مصر. قيّم الخطبة وفق المعايير (الدرجة العظمى بين قوسين): العنوان (1)، المقدمة (2)، الأفكار (3)، الأدلة والبراهين (4)، أساليب الإقناع (2)، الخاتمة (2)، الترابط والتنظيم (2)، سلامة اللغة (3). الضوابط: لا تخصم من الأفكار أو الأدلة بسبب خطأ لغوي. قاعدة الأفكار: المطلوب فكرتان أساسيتان على الأقل، والعدّ على الأفكار لا الفقرات، والمقدمة والخاتمة ليستا فكرتين. تُقبل الفكرتان إن كانت كل فكرة مختلفة عن الأخرى لا تكرارًا بصيغة أخرى، ومشروحة مع بيان أهميتها أو أثرها، ومدعومة بدليل مناسب لها، مع انتقال واضح بينهما. فقرة واحدة فيها فكرتان متمايزتان مع أدلة تحقق الحد الأدنى. إن وُجدت فكرة واحدة فقط فلا تتجاوز درجة معيار الأفكار 2 من 3 ولا تخصم من معيار الأدلة بسبب ذلك. الزيادة على فكرتين لا ميزة فيها ولا خصم، فاحكم على أقوى فكرتين. عدد الفقرات ليس شرطًا فلا تخصم بسببه. عدد الكلمات تحسبه الأداة فلا تعتمد عليه في الدرجات. وأضف إلى JSON حقل ideas: مصفوفة نصوص قصيرة بالأفكار الأساسية التي رصدتها. لا تمنح درجة الأدلة لمجرد وجود اقتباس بل بحسب صحته وقوته وملاءمته. التحكيم على النص المكتوب فقط. كن دقيقًا ومنصفًا ومناسبًا لمستوى الصف. أرجع JSON فقط، بلا أي نص آخر ولا علامات تنسيق، بهذه الصيغة: {"scores":[ثمانية أعداد صحيحة بترتيب المعايير أعلاه],"analysis":[{"criterion":"اسم المعيار","note":"سبب الدرجة مع الاستشهاد بعبارات من الخطبة"}],"errors":[{"type":"نحوي أو إملائي أو ترقيم أو مفردات أو بناء","wrong":"النص الخاطئ","right":"الصواب","reason":"سبب موجز"}],"corrected":"الخطبة بعد التصحيح اللغوي فقط مع إبقاء أسلوب الطالب","recommendations":["توصية"],"originality":{"level":"منخفض أو متوسط أو مرتفع (احتمال أن النص ليس من كتابة الطالب)","indicators":["مؤشر"],"handwritten_words":null}}. في originality: ابحث عن أسلوب يفوق مستوى الصف، وجمل متشابهة الطول، وقالب جاهز، وعبارات عامة بلا أمثلة واقعية، وخلو تام من الأخطاء. وإن أُرفقت صورة الورقة فقارن النص المطبوع بالمكتوب بخط اليد، وضع في handwritten_words عدد كلمات الورقة تقديرًا.';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;return e}
+function m2(m){$("aimsg").textContent=m}
+function render(r){
+var o=$("out");o.textContent="";XT=[];
+function sec(h){var s=el("div","blk");s.appendChild(el("h3","",h));o.appendChild(s);return s}
+if(Array.isArray(r.scores)){for(var i=0;i<8;i++){var v=Math.round(+r.scores[i]);if(isFinite(v))S[i]=Math.max(0,Math.min(C[i].m,v))}}
+var s;
+if(r.analysis&&r.analysis.length){s=sec("تحليل الخطبة");r.analysis.forEach(function(a){s.appendChild(el("p","",typeof a==="string"?a:a.criterion+": "+a.note))})}
+if(Array.isArray(r.ideas)&&r.ideas.length===1&&S[2]>2)S[2]=2;
+if(r.ideas&&r.ideas.length){s=sec("الأفكار الأساسية المرصودة ("+r.ideas.length+")");r.ideas.forEach(function(x){s.appendChild(el("p","","• "+x))});if(r.ideas.length<2)s.appendChild(el("p","hint","فكرة واحدة فقط: الحد الأقصى لمعيار الأفكار 2 من 3."))}
+if(r.errors&&r.errors.length){s=sec("الأخطاء ("+r.errors.length+")");r.errors.forEach(function(e){s.appendChild(el("p","err",e.type+": «"+e.wrong+"» ← «"+e.right+"» — "+e.reason))});XT.push("","عدد الأخطاء المرصودة: "+r.errors.length)}
+if(r.corrected){s=sec("الخطبة بعد التصحيح اللغوي");s.appendChild(el("p","pre",r.corrected))}
+if(r.recommendations&&r.recommendations.length){s=sec("التوصيات");XT.push("","التوصيات:");r.recommendations.forEach(function(x){s.appendChild(el("p","","• "+x));XT.push("• "+x)})}
+if(r.originality){var g=r.originality;s=sec("ملاحظات الأصالة (لك وحدك، لا تُنسخ في التقرير)");s.appendChild(el("p","","احتمال أن النص ليس من كتابة الطالب: "+g.level));(g.indicators||[]).forEach(function(x){s.appendChild(el("p","","• "+x))});if(g.handwritten_words)s.appendChild(el("p","","عدد كلمات الورقة بخط اليد (تقدير): "+g.handwritten_words));s.appendChild(el("p","hint","هذه مؤشرات للانتباه فقط ولا تثبت استخدام الذكاء الاصطناعي، فتحقق شفهيًا من الطالب قبل أي قرار."))}
+draw();
+}
+$("ai").onclick=async function(){
+var t=$("text").value.trim();
+if(!t){m2("ألصق الخطبة في المربع أولًا");return}
+var cl=window.claude,sm=cl&&cl.use?await cl.use("sample"):null;
+if(!sm){m2("التقييم الذكي غير متاح هنا، استخدم لصق الكود");return}
+var f=$("img").files[0],opts={};
+try{if(f&&(await sm.limits()).images)opts.images=[f]}catch(e){}
+m2("جارٍ التقييم…");$("ai").disabled=true;
+try{render(await sm.json(PROMPT+"\n\nالخطبة:\n"+t+(opts.images?"\n\n(مرفقة صورة الورقة بخط اليد)":""),opts));m2("تم")}
+catch(e){m2(e&&e.code==="not_granted"?"لم تتم الموافقة على الاستخدام":"تعذّر التقييم، جرّب لصق الكود")}
+$("ai").disabled=false};
+$("apply").onclick=function(){try{render(JSON.parse($("paste").value.replace(/```json|```/g,"").trim()));m2("تم")}catch(e){m2("الكود غير صالح")}};
+$("cl").onclick=function(){var u="https://claude.ai/artifact/XpvBERC1ynDEXAV42zRfgP",ok=false,t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);if(!ok){try{navigator.clipboard.writeText(u);ok=true}catch(e){}}$("clm").textContent=ok?"تم نسخ الرابط":"تعذّر النسخ";setTimeout(function(){$("clm").textContent=""},2500)};
+draw();
+})();
+</script>
+</body>
+</html>
